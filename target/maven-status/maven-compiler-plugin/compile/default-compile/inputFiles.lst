@@ -1,0 +1,13 @@
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\model\Group.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\dto\GroupRequestDTO.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\controller\GroupController.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\exception\GlobalExceptionHandler.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\exception\GroupLinkedToChainException.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\repository\GroupRepository.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\service\GroupService.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\controller\WebController.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\dto\ApiResponse.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\GmsApplication.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\dto\GroupDTO.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\exception\DuplicateGroupNameException.java
+C:\Users\acer\Downloads\gms\src\main\java\com\gms\exception\GroupNotFoundException.java

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Management System | Dashboard</title>
+    <meta name="description" content="Manage customer groups with unique IDs and names. Add, edit, and soft-delete groups efficiently." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <!-- ── Sidebar ──────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">G</div>
+            <span class="logo-text">GMS</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" id="nav-dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item" id="nav-add" onclick="showAddModal()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Add Group
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-info">
+                <div class="footer-dot"></div>
+                <span>System Active</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ── Main Content ─────────────────────────────────────────── -->
+    <main class="main-content">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">Group Dashboard</h1>
+                <p class="page-subtitle">Manage your customer groups</p>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="searchInput" placeholder="Search groups..." oninput="filterGroups()" />
+                </div>
+                <button class="btn-primary" onclick="showAddModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Group
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card stat-total">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">Total Groups</div>
+                </div>
+            </div>
+            <div class="stat-card stat-active">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="activeCount">0</div>
+                    <div class="stat-label">Active Groups</div>
+                </div>
+            </div>
+            <div class="stat-card stat-inactive">
+                <div class="stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="inactiveCount">0</div>
+                    <div class="stat-label">Inactive Groups</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="setFilter('all', this)" id="tab-all">All Groups</button>
+            <button class="tab-btn" onclick="setFilter('active', this)" id="tab-active">Active</button>
+            <button class="tab-btn" onclick="setFilter('inactive', this)" id="tab-inactive">Inactive</button>
+        </div>
+
+        <!-- Groups Table -->
+        <section class="table-section">
+            <div class="table-header">
+                <h2 class="table-title">Customer Groups</h2>
+                <div class="table-meta" id="tableCount">Loading...</div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="state-container">
+                <div class="spinner"></div>
+                <p>Loading groups...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="state-container hidden">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>No Groups Found</h3>
+                <p>Create your first customer group to get started.</p>
+                <button class="btn-primary" onclick="showAddModal()">Add First Group</button>
+            </div>
+
+            <!-- Table -->
+            <div id="tableWrapper" class="table-wrapper hidden">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Group ID</th>
+                            <th>Group Name</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Updated At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="groupsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Add Group Modal ──────────────────────────────────────── -->
+    <div id="addModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event, 'addModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-add">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+                <div>
+                    <h2 class="modal-title">Add New Group</h2>
+                    <p class="modal-subtitle">Create a new customer group with a unique name</p>
+                </div>
+                <button class="modal-close" onclick="hideModal('addModal')">&times;</button>
+            </div>
+            <form id="addGroupForm" onsubmit="submitAddGroup(event)">
+                <div class="form-group">
+                    <label class="form-label" for="addGroupName">Group Name <span class="required">*</span></label>
+                    <input type="text" id="addGroupName" class="form-input" placeholder="e.g. Persian Darbar" maxlength="255" />
+                    <div class="form-error" id="addGroupNameError"></div>
+                    <div class="form-hint">Must be unique. 2–255 characters.</div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="hideModal('addModal')">Cancel</button>
+                    <button type="submit" class="btn-primary" id="addSubmitBtn">
+                        <span class="btn-text">Create Group</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── Edit Group Modal ─────────────────────────────────────── -->
+    <div id="editModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event, 'editModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-edit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                </div>
+                <div>
+                    <h2 class="modal-title">Edit Group</h2>
+                    <p class="modal-subtitle">Update the group name</p>
+                </div>
+                <button class="modal-close" onclick="hideModal('editModal')">&times;</button>
+            </div>
+            <form id="editGroupForm" onsubmit="submitEditGroup(event)">
+                <input type="hidden" id="editGroupId" />
+                <div class="form-group">
+                    <label class="form-label" for="editGroupName">Group Name <span class="required">*</span></label>
+                    <input type="text" id="editGroupName" class="form-input" placeholder="Enter new group name" maxlength="255" />
+                    <div class="form-error" id="editGroupNameError"></div>
+                    <div class="form-hint">Must be unique. 2–255 characters.</div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="hideModal('editModal')">Cancel</button>
+                    <button type="submit" class="btn-primary" id="editSubmitBtn">
+                        <span class="btn-text">Update Group</span>
+                        <span class="btn-spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── Delete Confirm Modal ─────────────────────────────────── -->
+    <div id="deleteModal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event, 'deleteModal')">
+        <div class="modal-card modal-card-sm">
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-delete">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                </div>
+                <div>
+                    <h2 class="modal-title">Deactivate Group</h2>
+                    <p class="modal-subtitle">This will soft-delete the group (mark as inactive)</p>
+                </div>
+                <button class="modal-close" onclick="hideModal('deleteModal')">&times;</button>
+            </div>
+            <div class="delete-warning">
+                <p>Are you sure you want to deactivate <strong id="deleteGroupName"></strong>?</p>
+                <p class="delete-note">The group will be marked as <em>inactive</em> and can be reactivated later. It cannot be deleted if linked to a chain.</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="hideModal('deleteModal')">Cancel</button>
+                <button type="button" class="btn-danger" onclick="confirmDelete()" id="deleteConfirmBtn">
+                    <span class="btn-text">Deactivate</span>
+                    <span class="btn-spinner hidden"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Toast Notification ───────────────────────────────────── -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-icon" id="toastIcon"></div>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
